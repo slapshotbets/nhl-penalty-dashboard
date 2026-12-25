@@ -1,0 +1,269 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NHL Penalties</title>
+<style>
+:root{--fg:#14181f;--mut:#5d6675;--line:#e2e6ec;--card:#f6f8fa;--c1:#0b63ce;--c2:#d9620b}
+*{box-sizing:border-box}body{margin:0;padding:16px;background:#fff;color:var(--fg);font:14px/1.4 system-ui,sans-serif}
+h1{font-size:22px;margin:0 0 12px}h2{font-size:16px;margin:0 0 8px}section{margin-top:24px;min-width:0}
+select,button,input{font:inherit;padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:#fff;max-width:100%}
+button{cursor:pointer}button[aria-pressed=true]{background:var(--fg);color:#fff;border-color:var(--fg)}button:disabled{opacity:.4;cursor:default}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}label{font-size:12px;color:var(--mut);display:inline-flex;flex-direction:column;max-width:100%}
+label select,label input{color:var(--fg);font-size:14px;width:190px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.card b{display:block;font-size:20px;margin-top:2px}.card span,.mut{color:var(--mut);font-size:12px}.card i{display:block;font-style:normal;color:var(--c2);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 24px}
+svg{width:100%;height:auto;display:block}.wrap{overflow:auto;max-height:440px;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:5px 8px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}th{position:sticky;top:0;background:var(--card)}
+tr.sel{background:#e8f1fd}
+img.logo{width:22px;height:22px;object-fit:contain;vertical-align:middle;margin-right:6px}
+.key{display:inline-block;margin-right:14px}
+</style></head><body>
+<h1>NHL Penalties</h1>
+<p id="load">Loading penalty data…</p>
+<div id="app" hidden>
+<div class="bar" role="group" aria-label="View"><button data-view="over">Overview</button><button data-view="rank">Rankings</button><button data-view="log">Penalty Log</button></div>
+<div class="bar">
+<label>From season<select id="from"></select></label><label>To season<select id="to"></select></label>
+<label>Games<select id="gtype"><option value="2">Regular season</option><option value="3">Playoffs</option><option value="0">Both</option></select></label>
+<label>Home / road<select id="venue"><option value="">Home and road</option><option value="0">Home</option><option value="1">Road</option></select></label>
+<label>Penalty<select id="ptype"></select></label>
+<label>Class<select id="cls"></select></label>
+<label>Period<select id="period"><option value="">All periods</option><option value="1">1st</option><option value="2">2nd</option><option value="3">3rd</option><option value="4">Overtime</option></select></label>
+</div>
+<div class="bar subject">
+<label>Show penalties<select id="role"><option value="0">Taken</option><option value="1">Drawn</option></select></label>
+<label>Team<select id="team"></select></label><label>Player<input id="player" list="names" placeholder="Search a player"></label>
+<label>Compare team<select id="cteam"></select></label><label>Compare player<input id="cplayer" list="names" placeholder="Search a player"></label>
+</div>
+<datalist id="names"></datalist>
+<div class="bar"><button id="reset">Reset filters</button><span id="who" class="mut"></span></div>
+
+<div id="over">
+<div class="cards" id="cards"></div>
+<div class="grid">
+<section><h2>Most common penalties</h2><div id="types"></div></section>
+<section><h2>Home vs road</h2><div id="venues"></div><h2 style="margin-top:16px">By period</h2><div id="periods"></div></section>
+</div>
+<section><h2>When penalties are called</h2><div class="bar"><label>Group by<select id="bin"><option value="1">Every second</option><option value="10">10 seconds</option><option value="60" selected>Minute</option><option value="300">5 minutes</option></select></label></div><div id="time"></div><div id="timenote" class="mut"></div></section>
+<section><h2>Season trend</h2><div class="bar"><label>Measure<select id="metric"><option value="c">Penalties</option><option value="m">Penalty minutes</option><option value="cg">Penalties per game</option><option value="mg">PIM per game</option></select></label></div><div id="trend"></div></section>
+<section><h2>Home and road by season</h2><div id="hr"></div></section>
+<section id="vsbox"><h2 id="vstitle"></h2><div class="wrap"><table id="vs"></table></div></section>
+</div>
+
+<div id="rank" hidden>
+<div class="bar"><label>Rank by<select id="by"><option value="c">Number of penalties</option><option value="m">Penalty minutes</option></select></label><span class="mut">Uses the filters above, except team, player and taken/drawn.</span></div>
+<div class="grid">
+<section><h2>Teams taking the most</h2><div class="wrap"><table id="tt"></table></div></section>
+<section><h2>Teams drawing the most</h2><div class="wrap"><table id="td"></table></div></section>
+<section><h2>Players taking the most</h2><div class="wrap"><table id="pt"></table></div></section>
+<section><h2>Players drawing the most</h2><div class="wrap"><table id="pd"></table></div></section>
+</div>
+<section><h2>Leaders by season</h2><div class="wrap"><table id="leaders"></table></div></section>
+</div>
+
+<div id="log" hidden><section><h2 id="logtitle"></h2><div class="wrap" style="max-height:700px"><table id="list"></table></div>
+<div class="bar" style="margin-top:8px"><button id="prev">Newer</button><span id="pg" class="mut"></span><button id="next">Older</button></div></section></div>
+<p class="mut" id="foot"></p>
+</div>
+<!--INLINE-->
+<script>
+const CODES={"Anaheim Ducks":"ANA","Arizona Coyotes (inactive)":"ARI","Boston Bruins":"BOS","Brooklyn Americans (defunct)":"BRK","Buffalo Sabres":"BUF","Calgary Flames":"CGY","Carolina Hurricanes":"CAR","Chicago Blackhawks":"CHI","Cleveland Barons (defunct)":"CLE","Colorado Avalanche":"COL","Columbus Blue Jackets":"CBJ","Dallas Stars":"DAL","Detroit Red Wings":"DET","Edmonton Oilers":"EDM","Florida Panthers":"FLA","Hamilton Tigers (defunct)":"HAM","Los Angeles Kings":"LAK","Minnesota Wild":"MIN","Montréal Canadiens":"MTL","Montreal Maroons (defunct)":"MMR","Montreal Wanderers (defunct)":"MWN","Nashville Predators":"NSH","New Jersey Devils":"NJD","New York Islanders":"NYI","New York Rangers":"NYR","Ottawa Senators":"OTT","Ottawa Senators / St. Louis Eagles (original)":"SLE","Philadelphia Flyers":"PHI","Pittsburgh Penguins":"PIT","Pittsburgh Pirates / Philadelphia Quakers (defunct)":"QUA","San Jose Sharks":"SJS","Seattle Kraken":"SEA","St. Louis Blues":"STL","Tampa Bay Lightning":"TBL","Toronto Maple Leafs":"TOR","Utah Mammoth":"UTA","Vancouver Canucks":"VAN","Vegas Golden Knights":"VGK","Washington Capitals":"WSH","Winnipeg Jets":"WPG"};
+const $=id=>document.getElementById(id);
+let M,G,C={},view="over",page=0,NT,NP;
+const CLS=[["minor","Minor"],["double","Double minor"],["MAJ","Major"],["MIS","Misconduct"],["GAM","Game misconduct"],["MAT","Match"],["BEN","Bench minor"],["PS","Penalty shot"],["GRO","Gross misconduct"]];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const label=t=>{const s=t.replace("penatly","penalty").replace("proceding","proceeding").replace(/^ps-/,"penalty shot: ").replace(/-/g," ");return s[0].toUpperCase()+s.slice(1)};
+const sl=y=>`${y}-${String((y+1)%100).padStart(2,"0")}`;
+const num=v=>Math.round(v).toLocaleString();
+const src=i=>{const n=M.teams[i];return /\((defunct|inactive|original|non-NHL)\)/.test(n)||n.endsWith("(original)")?(M.logos[n]??""):CODES[n]?`https://assets.nhle.com/logos/nhl/svg/${CODES[n]}_light.svg`:""};
+const logo=i=>i==null||!src(i)?"":`<img class="logo" loading="lazy" src="${src(i)}" alt="" title="${esc(M.teams[i])}" onerror="this.style.display='none'">`;
+const code=i=>CODES[M.teams[i]]??M.teams[i].slice(0,3).toUpperCase();
+
+async function load(name){let body;
+ if(window.INLINE)body=new Blob([Uint8Array.from(atob(INLINE[name]),c=>c.charCodeAt(0))]).stream();
+ else{const r=await fetch(name,{cache:"no-cache"});if(!r.ok)throw new Error(name+" "+r.status);body=r.body}
+ return new Response(body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer()}
+async function start(){
+ const [mb,db]=await Promise.all([load("meta.json.gz"),load("data.bin.gz")]);
+ M=JSON.parse(new TextDecoder().decode(mb));G=M.games;NT=M.teams.length;NP=M.players.length;
+ let o=0;for(const [k,T] of [["game",Uint32Array],["sec",Uint16Array],["player",Uint16Array],["drawer",Uint16Array],["period",Uint8Array],["side",Uint8Array],["type",Uint8Array],["code",Uint8Array],["min",Uint8Array]]){
+  C[k]=new T(db.slice(o,o+M.n*T.BYTES_PER_ELEMENT));o+=M.n*T.BYTES_PER_ELEMENT}
+ init();$("load").hidden=true;$("app").hidden=false;render()}
+
+// ---------- filters ----------
+const pid=new Map();
+function filters(){const v=$("venue").value,p=$("ptype").value,per=$("period").value;
+ let a=+$("from").value,b=+$("to").value;
+ return{from:Math.min(a,b),to:Math.max(a,b),gtype:+$("gtype").value,venue:v===""?-1:+v,ptype:p===""?-1:+p,cls:$("cls").value,period:+per,role:+$("role").value}}
+const gameOk=(f,g)=>g[0]>=f.from&&g[0]<=f.to&&(!f.gtype||g[1]===f.gtype);
+function rowOk(f,i){
+ if(!gameOk(f,G[C.game[i]]))return false;
+ if(f.ptype>=0&&C.type[i]!==f.ptype)return false;
+ if(f.period&&(f.period===4?C.period[i]<4:C.period[i]!==f.period))return false;
+ if(f.cls){const c=M.codes[C.code[i]];
+  if(f.cls==="minor")return c==="MIN"&&C.min[i]!==4;if(f.cls==="double")return c==="MIN"&&C.min[i]===4;return c===f.cls}
+ return true}
+const teamOf=(i,side)=>G[C.game[i]][side?4:3];
+
+// ---------- one subject (a team, a player, or everyone) ----------
+function collect(f,sub){
+ const r={c:0,m:0,cls:{},types:new Float64Array(M.types.length),ha:[0,0],per:[0,0,0,0],sec:new Float64Array(12000),untimed:0,seasons:{},games:new Map(),vs:new Map(),idx:[]};
+ for(let i=0;i<M.n;i++){
+  if(!rowOk(f,i))continue;
+  const s=C.side[i],side=f.role?1-s:s,who=f.role?C.drawer[i]:C.player[i];
+  if(f.role&&!who)continue;
+  if(sub.team!=null&&teamOf(i,side)!==sub.team)continue;
+  if(sub.player!=null&&who!==sub.player)continue;
+  const g=G[C.game[i]],y=r.seasons[g[0]]??={c:0,m:0,ha:[0,0]},m=C.min[i];
+  r.ha[side]++;y.ha[side]++;
+  if(f.venue>=0&&side!==f.venue)continue;
+  r.c++;r.m+=m;y.c++;y.m+=m;r.types[C.type[i]]++;
+  const k=M.codes[C.code[i]],cl=k==="MIN"&&m===4?"double":k==="MIN"?"minor":k;r.cls[cl]=(r.cls[cl]??0)+1;
+  r.per[Math.min(C.period[i],4)-1]++;
+  if(C.sec[i]<12000)r.sec[C.sec[i]]++;else r.untimed++;
+  r.games.set(C.game[i],(r.games.get(C.game[i])??0)+m);
+  if(sub.player!=null||sub.team!=null){const key=sub.player!=null?(f.role?C.player[i]:C.drawer[i]):teamOf(i,1-side);
+   if(sub.player==null||key){const e=r.vs.get(key)??{c:0,m:0,team:teamOf(i,1-side)};e.c++;e.m+=m;e.team=teamOf(i,1-side);r.vs.set(key,e)}}
+  r.idx.push(i)}
+ return r}
+// Games available as a per-game denominator. Not known for players, since we don't have their game logs.
+function gameCounts(f,sub){const by={};let all=0;if(sub.player!=null)return null;
+ for(const g of G){if(!gameOk(f,g))continue;
+  if(sub.team!=null){const side=g[3]===sub.team?0:g[4]===sub.team?1:-1;if(side<0||(f.venue>=0&&side!==f.venue))continue}
+  all++;by[g[0]]=(by[g[0]]??0)+1}
+ return{all,by}}
+
+function subjects(){const make=(t,p,color)=>{const team=$(t).value===""?null:+$(t).value,player=pid.get($(p).value.trim().toLowerCase())??null;
+  if(team===null&&player===null)return null;
+  return{team,player,color,name:[player!==null?M.players[player]:null,team!==null?M.teams[team]:null].filter(Boolean).join(", ")}};
+ const a=make("team","player","var(--c1)")??{team:null,player:null,color:"var(--c1)",name:"All teams and players"},b=make("cteam","cplayer","var(--c2)");
+ return b?[a,b]:[a]}
+
+// ---------- charts ----------
+const key=S=>S.length>1?S.map(s=>`<span class="key" style="color:${s.color}">■ ${esc(s.name)}</span>`).join(""):"";
+const none='<p class="mut">No penalties match these filters.</p>';
+function hbars(el,cats,series,fmt){const max=Math.max(0,...series.flatMap(s=>s.values));
+ if(!max){$(el).innerHTML=none;return}
+ const W=Math.max(300,$(el).clientWidth||420),n=series.length,row=n*13+10,L=Math.min(190,W*.42),R=90;
+ $(el).innerHTML=`<svg viewBox="0 0 ${W} ${cats.length*row+4}" role="img">`+cats.map((c,i)=>`<text x="${L-8}" y="${i*row+row/2+3}" text-anchor="end" font-size="12" fill="var(--fg)">${esc(c)}</text>`+
+  series.map((s,j)=>{const w=s.values[i]/max*(W-L-R),y=i*row+5+j*13;return `<rect x="${L}" y="${y}" width="${w}" height="12" rx="2" fill="${s.color}"/><text x="${L+w+5}" y="${y+10}" font-size="11" fill="var(--mut)">${fmt(s,i)}</text>`}).join("")).join("")+"</svg>"+key(series)}
+// Line chart. series: {name,color,points:[[x,y]],dash}
+function lines(el,series,xfmt,ticks){const pts=series.flatMap(s=>s.points);
+ if(!pts.some(p=>p[1]>0)){$(el).innerHTML=none;return}
+ const xs=pts.map(p=>p[0]),lo=Math.min(...xs),hi=Math.max(...xs),top=Math.max(...pts.map(p=>p[1]))||1;
+ const W=Math.max(300,$(el).clientWidth||900),H=260,X=v=>52+(hi===lo?.5:(v-lo)/(hi-lo))*(W-82),Y=v=>H-24-v/top*(H-36),f=v=>top<10?v.toFixed(2):num(v);
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img">`;
+ for(let i=0;i<=4;i++){const v=top*i/4;s+=`<line x1="52" x2="${W-30}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="46" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="var(--mut)">${f(v)}</text>`}
+ for(const t of ticks(lo,hi,W))s+=`<text x="${X(t)}" y="${H-6}" text-anchor="middle" font-size="11" fill="var(--mut)">${xfmt(t)}</text>`;
+ for(const l of series){s+=`<path d="${l.points.map((p,i)=>(i?"L":"M")+X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1)).join("")}" fill="none" stroke="${l.color}" stroke-width="${l.points.length>600?1:2}"${l.dash?' stroke-dasharray="5 4"':""}/>`;
+  if(l.points.length<130)s+=l.points.map(p=>`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="2.5" fill="${l.color}"/>`).join("")}
+ $(el).innerHTML=s+`<line class="cur" y1="8" y2="${H-24}" stroke="var(--mut)" visibility="hidden"/></svg><div class="mut readout">Hover or tap the chart for values.</div>`;
+ const svg=$(el).querySelector("svg"),cur=svg.querySelector(".cur"),out=$(el).querySelector(".readout");
+ svg.onpointermove=svg.onpointerdown=e=>{const b=svg.getBoundingClientRect(),v=lo+((e.clientX-b.left)/b.width*W-52)/(W-82)*(hi-lo);
+  const near=series[0].points.reduce((a,p)=>Math.abs(p[0]-v)<Math.abs(a[0]-v)?p:a,series[0].points[0])[0];
+  cur.setAttribute("x1",X(near));cur.setAttribute("x2",X(near));cur.setAttribute("visibility","visible");
+  out.textContent=xfmt(near,true)+": "+series.map(l=>{const p=l.points.find(p=>p[0]===near);return `${l.name} ${p?f(p[1]):"–"}`}).join(" · ")};
+ $(el).insertAdjacentHTML("beforeend",series.length>1?series.map(l=>`<span class="key" style="color:${l.color}">${l.dash?"- -":"■"} ${esc(l.name)}</span>`).join(""):"")}
+const clock=s=>{const p=Math.floor(s/1200),t=s%1200;return `${p<3?["1st","2nd","3rd"][p]:"OT"+(p>3?p-2:"")} ${Math.floor(t/60)}:${String(t%60).padStart(2,"0")}`};
+const seasonTicks=(lo,hi,W)=>{const step=Math.ceil((hi-lo+1)/(W/70)),o=[];for(let k=lo;k<=hi;k+=step)o.push(k);return o};
+const table=(id,head,rows,sel)=>$(id).innerHTML="<tr>"+head.map(h=>`<th>${h}</th>`).join("")+"</tr>"+(rows.length?rows.map((r,i)=>`<tr${sel?.(i)?' class="sel"':""}>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join(""):`<tr><td colspan="${head.length}">No penalties match these filters.</td></tr>`);
+
+// ---------- overview ----------
+function overview(f,S){
+ const R=S.map(s=>collect(f,s)),GC=S.map(s=>gameCounts(f,s)),A=R[0];
+ const top=r=>{let b=0;for(let i=1;i<r.types.length;i++)if(r.types[i]>r.types[b])b=i;return r.c?label(M.types[b]):"–"};
+ const worst=r=>{let g=null,m=-1;for(const [k,v] of r.games)if(v>m){m=v;g=k}return g===null?["–",""]:[num(m),`${code(G[g][4])} at ${code(G[g][3])}, ${G[g][2]}`]};
+ const per=(r,i,k)=>GC[i]?.all?(r[k]/GC[i].all).toFixed(2):"–";
+ // Drawn minus taken, so positive means the opponent is penalized more often
+ const net=S.map(s=>{if(s.team===null&&s.player===null)return null;const o={...f,role:1-f.role},other=collect(o,s),d=f.role?R[S.indexOf(s)].c:other.c,t=f.role?other.c:R[S.indexOf(s)].c;return{d,t}});
+ const card=(name,fn,note)=>`<div class="card"><span>${name}</span><b>${fn(A,0)}</b>${R[1]?`<i>${fn(R[1],1)}</i>`:""}${note?`<span>${note}</span>`:""}</div>`;
+ $("cards").innerHTML=[card("Penalties",r=>num(r.c)),card("Penalty minutes",r=>num(r.m)),card("Minors",r=>num(r.cls.minor??0)),card("Double minors",r=>num(r.cls.double??0)),
+  card("Majors",r=>num(r.cls.MAJ??0)),card("Misconducts",r=>num((r.cls.MIS??0)+(r.cls.GAM??0)+(r.cls.MAT??0)+(r.cls.GRO??0)),"Incl. game, match and gross"),
+  card("Penalties per game",(r,i)=>per(r,i,"c"),S[0].team===null&&S[0].player===null?(f.venue<0?"Both teams combined":""):""),card("PIM per game",(r,i)=>per(r,i,"m")),
+  card("Most PIM in one game",r=>worst(r)[0],worst(A)[1]),card("Most common",r=>`<span style="font-size:16px;color:inherit;font-weight:600">${esc(top(r))}</span>`),
+  net[0]?card("Drawn minus taken",(r,i)=>net[i]?(net[i].d-net[i].t>0?"+":"")+num(net[i].d-net[i].t):"–","Reliable from 2007-08"):""].join("");
+
+ let total=new Float64Array(M.types.length);R.forEach(r=>r.types.forEach((v,i)=>total[i]+=v));
+ const best=[...total.keys()].filter(i=>total[i]).sort((a,b)=>total[b]-total[a]).slice(0,15);
+ hbars("types",best.map(i=>label(M.types[i])),R.map((r,j)=>({name:S[j].name,color:S[j].color,values:best.map(i=>r.types[i]),sum:r.c})),(s,i)=>`${num(s.values[i])} (${(s.values[i]/s.sum*100||0).toFixed(1)}%)`);
+ hbars("venues",["Home","Road"],R.map((r,j)=>({name:S[j].name,color:S[j].color,values:r.ha,sum:r.ha[0]+r.ha[1]})),(s,i)=>`${num(s.values[i])} (${(s.values[i]/s.sum*100||0).toFixed(1)}%)`);
+ hbars("periods",["1st","2nd","3rd","Overtime"],R.map((r,j)=>({name:S[j].name,color:S[j].color,values:r.per,sum:r.c})),(s,i)=>`${num(s.values[i])} (${(s.values[i]/s.sum*100||0).toFixed(1)}%)`);
+
+ const bin=+$("bin").value;let last=3599;R.forEach(r=>{for(let i=11999;i>last;i--)if(r.sec[i]){last=i;break}});
+ lines("time",R.map((r,j)=>({name:S[j].name,color:S[j].color,points:Array.from({length:Math.floor(last/bin)+1},(_,k)=>{let v=0;for(let t=k*bin;t<(k+1)*bin;t++)v+=r.sec[t]||0;return[k*bin,v]})})),
+  clock,(lo,hi,W)=>{const o=[];for(let t=0;t<=hi;t+=W<600?1200:300)o.push(t);return o});
+ $("timenote").textContent=A.untimed?`${num(A.untimed)} older penalties have no recorded time and are left out of this chart.`:"";
+
+ const metric=$("metric").value,k=metric[0],pg=metric.length>1;
+ const years=[...new Set(G.filter(g=>gameOk(f,g)).map(g=>g[0]))];
+ lines("trend",R.map((r,j)=>({name:S[j].name,color:S[j].color,points:years.filter(y=>pg?GC[j]?.by[y]:r.seasons[y]||GC[j]?.by[y]).map(y=>[y,pg?(r.seasons[y]?.[k]??0)/GC[j].by[y]:(r.seasons[y]?.[k]??0)])})),sl,seasonTicks);
+ if(pg&&S.some(s=>s.player!==null))$("trend")[S.every(s=>s.player!==null)?"innerHTML":"title"]='<p class="mut">Per-game figures aren\'t available for players. Choose Penalties or Penalty minutes.</p>';
+ lines("hr",R.flatMap((r,j)=>[0,1].map(side=>({name:(S.length>1?S[j].name+" ":"")+(side?"Road":"Home"),color:S.length>1?S[j].color:side?"var(--c2)":"var(--c1)",dash:S.length>1&&side===1,
+  points:years.filter(y=>r.seasons[y]).map(y=>[y,r.seasons[y].ha[side]])}))),sl,seasonTicks);
+
+ const sub=S[0];$("vsbox").hidden=sub.team===null&&sub.player===null;
+ if(!$("vsbox").hidden){const isP=sub.player!==null,rows=[...A.vs].sort((a,b)=>b[1].c-a[1].c).slice(0,100);
+  $("vstitle").textContent=isP?(f.role?`Who ${M.players[sub.player]} draws penalties from`:`Who draws penalties from ${M.players[sub.player]}`):(f.role?"Opponents penalized against them":"Opponents on the other side");
+  table("vs",[isP?"Player":"Opponent","Penalties","PIM"],rows.map(([k,e])=>[isP?logo(e.team)+esc(M.players[k]):logo(k)+esc(M.teams[k]),num(e.c),num(e.m)]))}
+ return A}
+
+// ---------- rankings ----------
+function rankings(f,S){
+ const by=$("by").value,mk=n=>({c:new Float64Array(n),m:new Float64Array(n),team:new Int16Array(n).fill(-1),when:new Int32Array(n).fill(-1)});
+ const total=[mk(NT),mk(NT),mk(NP),mk(NP)],years={};
+ for(let i=0;i<M.n;i++){if(!rowOk(f,i))continue;
+  const gi=C.game[i],y=G[gi][0],s=C.side[i],m=C.min[i],Y=years[y]??=[mk(NT),mk(NT),mk(NP),mk(NP)];
+  const put=(n,id,team)=>{for(const set of [total,Y]){const t=set[n];t.c[id]++;t.m[id]+=m;if(gi>=t.when[id]){t.when[id]=gi;t.team[id]=team}}};
+  if(f.venue<0||s===f.venue){const t=teamOf(i,s);put(0,t,t);if(C.player[i])put(2,C.player[i],t)}
+  if(C.drawer[i]&&(f.venue<0||1-s===f.venue)){const t=teamOf(i,1-s);put(1,t,t);put(3,C.drawer[i],t)}}
+ const order=t=>[...t.c.keys()].filter(i=>t.c[i]).sort((a,b)=>t[by][b]-t[by][a]);
+ const played=new Float64Array(NT);for(const g of G){if(!gameOk(f,g))continue;if(f.venue!==1)played[g[3]]++;if(f.venue!==0)played[g[4]]++}
+ const sel=S[0];
+ [["tt",total[0]],["td",total[1]]].forEach(([id,t])=>{const o=order(t);table(id,["#","Team","Penalties","PIM","Per game"],
+  o.map((k,i)=>[i+1,logo(k)+esc(M.teams[k]),num(t.c[k]),num(t.m[k]),(t[by][k]/played[k]).toFixed(2)]),i=>o[i]===sel.team)});
+ [["pt",total[2]],["pd",total[3]]].forEach(([id,t])=>{const all=order(t),o=all.slice(0,100);if(sel.player!==null&&all.includes(sel.player)&&!o.includes(sel.player))o.push(sel.player);
+  table(id,["#","Player","Penalties","PIM"],o.map(k=>[all.indexOf(k)+1,logo(t.team[k])+esc(M.players[k]),num(t.c[k]),num(t.m[k])]),i=>o[i]===sel.player)});
+ const lead=(t,isPlayer)=>{const k=order(t)[0];return k===undefined?"–":logo(isPlayer?t.team[k]:k)+esc(isPlayer?M.players[k]:M.teams[k])+` <span class="mut">${num(t[by][k])}</span>`};
+ const extra=sel.team!==null?["Selected team rank (taking / drawing)"]:[];
+ table("leaders",["Season","Team taking most","Team drawing most","Player taking most","Player drawing most",...extra],
+  Object.keys(years).map(Number).sort((a,b)=>b-a).map(y=>{const Y=years[y],rank=n=>{const i=order(Y[n]).indexOf(sel.team);return i<0?"–":"#"+(i+1)};
+   return[sl(y),lead(Y[0]),lead(Y[1]),lead(Y[2],true),lead(Y[3],true),...(extra.length?[`${rank(0)} / ${rank(1)}`]:[])]}))}
+
+// ---------- log ----------
+function logView(f,S){const PER=100,r=collect(f,S[0]),n=r.idx.length,pages=Math.max(1,Math.ceil(n/PER));page=Math.max(0,Math.min(page,pages-1));
+ const rows=[];for(let k=n-1-page*PER;k>=0&&rows.length<PER;k--){const i=r.idx[k],g=G[C.game[i]],s=C.side[i],p=C.period[i],t=C.sec[i];
+  rows.push([g[2],`${code(g[4])} at ${code(g[3])}`,logo(teamOf(i,s))+(C.player[i]?esc(M.players[C.player[i]]):"Bench"),C.drawer[i]?logo(teamOf(i,1-s))+esc(M.players[C.drawer[i]]):"–",esc(label(M.types[C.type[i]])),C.min[i],p>3?"OT":p,t<12000?`${Math.floor((t%1200)/60)}:${String(t%60).padStart(2,"0")}`:"–"])}
+ $("logtitle").textContent=`${num(n)} penalties: ${S[0].name} (newest first)`;
+ table("list",["Date","Game","Penalized","Drawn by","Penalty","Min","Period","Time"],rows);
+ $("pg").textContent=`Page ${page+1} of ${num(pages)}`;$("prev").disabled=page===0;$("next").disabled=page>=pages-1;$("list").parentElement.scrollTop=0}
+
+function render(){const f=filters(),S=subjects();
+ document.querySelectorAll("[data-view]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===view));
+ for(const v of ["over","rank","log"])$(v).hidden=v!==view;
+ document.querySelector(".subject").style.opacity=1;
+ const bad=["player","cplayer"].filter(id=>$(id).value.trim()&&!pid.has($(id).value.trim().toLowerCase()));
+ $("who").textContent=bad.length?"No player by that name. Pick one from the suggestions.":`Showing penalties ${f.role?"drawn":"taken"} by: ${S.map(s=>s.name).join(" vs ")}`;
+ ({over:overview,rank:rankings,log:logView})[view](f,S)}
+
+function init(){
+ const opt=(v,t)=>`<option value="${v}">${esc(t)}</option>`,years=[...new Set(G.map(g=>g[0]))].sort((a,b)=>a-b);
+ $("from").innerHTML=$("to").innerHTML=years.map(y=>opt(y,sl(y))).join("");
+ $("ptype").innerHTML=opt("","All penalties")+M.types.map((t,i)=>[label(t),i]).sort((a,b)=>a[0].localeCompare(b[0])).map(([t,i])=>opt(i,t)).join("");
+ $("cls").innerHTML=opt("","All classes")+CLS.map(([v,t])=>opt(v,t)).join("");
+ const teams=M.teams.map((t,i)=>[t,i]);
+ $("team").innerHTML=opt("","All teams")+teams.map(([t,i])=>opt(i,t)).join("");$("cteam").innerHTML=opt("","None")+teams.map(([t,i])=>opt(i,t)).join("");
+ M.players.forEach((p,i)=>{if(p)pid.set(p.toLowerCase(),i)});
+ $("names").innerHTML=M.players.filter(Boolean).sort().map(p=>`<option value="${esc(p)}">`).join("");
+ const ids=["from","to","gtype","venue","ptype","cls","period","role","team","player","cteam","cplayer","bin","metric","by"];
+ const reset=()=>{for(const id of ids)if($(id).tagName==="SELECT"){const s=$(id);s.value=[...s.options].find(o=>o.defaultSelected)?.value??s.options[0].value}else $(id).value="";
+  $("from").value=years[0];$("to").value=years.at(-1)};
+ reset();
+ for(const id of ids)$(id).onchange=()=>{page=0;render()};
+ $("reset").onclick=()=>{reset();page=0;render()};
+ document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{view=b.dataset.view;render()});
+ $("prev").onclick=()=>{page--;render()};$("next").onclick=()=>{page++;render()};
+ let t,w=innerWidth;onresize=()=>{if(innerWidth===w)return;w=innerWidth;clearTimeout(t);t=setTimeout(render,200)};
+ $("foot").textContent=`Results through ${M.updated}. Covers games with NHL play-by-play data. "Drawn by" is mostly missing before 2007-08, and many early penalties are listed only as "minor" or "major". Players who share a name are combined. Bench penalties count for the team but not a player.`}
+start().catch(e=>{$("load").textContent="Couldn't load the data: "+e.message});
+</script></body></html>
