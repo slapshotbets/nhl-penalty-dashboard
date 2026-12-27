@@ -4542,3 +4542,98 @@ id,event,side,player,drawer,type,code,min,period,time
 2026020600,753,A,William Karlsson,Ville Husso,slashing,MIN,2,2,18:23
 2026020600,816,H,A.J. Greer,Jeremy Lauzon,fighting,MAJ,5,3,02:30
 2026020600,41,A,Jeremy Lauzon,A.J. Greer,fighting,MAJ,5,3,02:30
+2026020601,89,H,Niko Mikkola,Scott Sabourin,slashing,MIN,2,1,02:20
+2026020601,99,H,Aleksander Barkov,Brandon Hagel,tripping,MIN,2,1,02:53
+2026020601,179,A,Ryan McDonagh,Brad Marchand,hooking,MIN,2,1,08:37
+2026020601,234,A,Zemgus Girgensons,Garnet Hathaway,interference,MIN,2,1,11:29
+2026020601,228,H,Garnet Hathaway,Jeffrey Viel,fighting,MAJ,5,1,11:29
+2026020601,231,A,Jeffrey Viel,Garnet Hathaway,fighting,MAJ,5,1,11:29
+2026020601,225,H,Uvis Balinskis,Sam O'Reilly,fighting,MAJ,5,1,11:29
+2026020601,222,A,Sam O'Reilly,Uvis Balinskis,fighting,MAJ,5,1,11:29
+2026020601,427,A,Ryan McDonagh,,delaying-game-puck-over-glass,MIN,2,1,17:05
+2026020601,15,H,Bokondji Imama,,misconduct,MIS,10,1,17:05
+2026020601,450,A,Brayden Point,Eetu Luostarinen,hooking,MIN,2,1,18:47
+2026020601,636,A,Jake Guentzel,Eetu Luostarinen,cross-checking,MIN,2,2,05:23
+2026020601,685,H,Matthew Tkachuk,J.J. Moser,interference,MIN,2,2,08:57
+2026020601,749,A,Scott Sabourin,Niko Mikkola,cross-checking,MIN,2,2,13:41
+2026020601,762,H,Brady Tkachuk,Erik Cernak,cross-checking,MIN,2,2,13:53
+2026020601,801,H,Bokondji Imama,Ryan McDonagh,hooking,MIN,2,2,16:59
+2026020601,832,H,Dmitry Kulikov,Erik Cernak,tripping,MIN,2,2,18:26
+2026020601,354,A,Scott Sabourin,Uvis Balinskis,cross-checking,MAJ,5,3,01:47
+2026020601,880,A,Scott Sabourin,,game-misconduct,GAM,10,3,01:47
+2026020601,45,A,Scott Sabourin,,misconduct,MIS,10,3,01:47
+2026020601,966,A,Jeffrey Viel,Niko Mikkola,roughing,MIN,2,3,08:48
+2026020601,970,A,,,unsportsmanlike-conduct-bench,BEN,2,3,08:48
+2026020601,512,A,Jeffrey Viel,,misconduct,MIS,10,3,08:48
+2026020601,522,H,Brady Tkachuk,Max Crozier,roughing,MIN,2,3,10:26
+2026020601,516,A,Max Crozier,,misconduct,MIS,10,3,10:26
+2026020601,519,H,Brady Tkachuk,,misconduct,MIS,10,3,10:26
+2026020601,528,A,Ilya Mikheyev,Uvis Balinskis,slashing,MIN,2,3,13:40
+2026020601,531,A,Ilya Mikheyev,,misconduct,MIS,10,3,13:40
+2026020601,1075,H,Eetu Luostarinen,J.J. Moser,slashing,MIN,2,3,17:48
+2026020601,541,A,Jake Guentzel,,abuse-of-officials,MIN,2,3,18:35
+2026020601,538,A,Jake Guentzel,,misconduct,MIS,10,3,18:35
+2026020602,84,A,Tony DeAngelo,Marat Khusnutdinov,interference,MIN,2,1,02:05
+2026020602,118,H,Mark Kastelic,Brayden Schenn,fighting,MAJ,5,1,04:32
+2026020602,121,A,Brayden Schenn,Mark Kastelic,fighting,MAJ,5,1,04:32
+2026020602,136,H,Tanner Jeannot,Logan Stanley,fighting,MAJ,5,1,04:36
+2026020602,133,A,Logan Stanley,Tanner Jeannot,fighting,MAJ,5,1,04:36
+2026020602,213,H,David Pastrnak,Mathew Barzal,tripping,MIN,2,1,10:11
+2026020602,381,H,Marat Khusnutdinov,Logan Stanley,holding,MIN,2,1,17:46
+2026020602,605,A,Brayden Schenn,Matthew Poitras,tripping,MIN,2,2,07:07
+2026020603,501,A,Declan Chisholm,Conor Timmins,tripping,MIN,2,2,03:04
+2026020603,614,H,Konsta Helenius,Luke Hughes,holding,MIN,2,2,12:14
+2026020603,864,H,Josh Norris,Stefan Noesen,high-sticking,MIN,2,3,06:37
+2026020604,344,A,Kirill Marchenko,Josh Anderson,high-sticking,MIN,2,1,16:06
+2026020604,626,A,,,too-many-men-on-the-ice,BEN,2,2,09:03
+2026020604,702,H,Josh Anderson,William Nylander,hooking,MIN,2,2,15:07
+2026020605,74,H,Ilya Protas,Jack Williams,holding,MIN,2,1,01:15
+2026020605,78,A,Jack Williams,,embellishment,MIN,2,1,01:15
+2026020605,338,H,Cole Hutson,Ryan Lomberg,tripping,MIN,2,1,13:56
+2026020605,580,A,Damon Severson,Ryan Leonard,cross-checking,MIN,2,2,08:49
+2026020605,819,H,Vincent Desharnais,,delaying-game-puck-over-glass,MIN,2,3,02:49
+2026020605,874,A,Ivan Provorov,Ryan Leonard,tripping,MIN,2,3,07:14
+2026020605,1035,H,Ilya Protas,,delaying-game-puck-over-glass,MIN,2,3,19:24
+2026020606,59,H,Andrei Svechnikov,Erik Karlsson,slashing,MIN,2,1,00:23
+2026020606,80,A,Hendrix Lapierre,Sebastian Aho,holding,MIN,2,1,02:00
+2026020606,510,A,Tommy Novak,Shayne Gostisbehere,high-sticking,MIN,2,2,03:27
+2026020606,595,A,Erik Karlsson,Seth Jarvis,tripping,MIN,2,2,10:02
+2026020606,620,H,Jalen Chatfield,Bryan Rust,holding,MIN,2,2,11:47
+2026020606,806,A,Erik Karlsson,Logan Stankoven,hooking,MIN,2,3,05:26
+2026020607,354,H,Alexander Kerfoot,Albert Johansson,tripping,MIN,2,1,14:14
+2026020607,366,A,Michael Brandsegg-Nygård,Brady Skjei,tripping,MIN,2,1,14:31
+2026020607,531,A,Carter Mazur,Roman Josi,tripping,MIN,2,2,02:57
+2026020607,673,H,,,too-many-men-on-the-ice,BEN,2,2,10:48
+2026020607,690,A,Kirby Dach,Jayden Struble,tripping,MIN,2,2,11:57
+2026020607,783,A,Lucas Raymond,Adam Edstrom,high-sticking,MIN,2,2,18:58
+2026020607,821,H,Adam Wilsby,J.T. Compher,interference,MIN,2,3,01:41
+2026020607,837,A,Justin Faulk,Ryan O'Reilly,holding,MIN,2,3,03:14
+2026020607,888,A,Anton Johansson,Ross Colton,holding,MIN,2,3,06:28
+2026020607,916,A,Albert Johansson,,delaying-game-puck-over-glass,MIN,2,3,08:45
+2026020608,244,A,Tyrel Bauer,Marcus Foligno,fighting,MAJ,5,1,12:06
+2026020608,240,H,Marcus Foligno,Tyrel Bauer,fighting,MAJ,5,1,12:06
+2026020608,311,A,Elias Salomonsson,Joel Eriksson Ek,interference,MIN,2,1,13:29
+2026020608,669,H,Quinn Hughes,Alex Iafallo,holding,MIN,2,2,13:22
+2026020608,759,H,Michael McCarron,Adam Lowry,fighting,MAJ,5,3,00:07
+2026020608,756,A,Adam Lowry,Michael McCarron,fighting,MAJ,5,3,00:07
+2026020608,352,H,Maxim Shabanov,Cole Perfetti,slashing,MIN,2,3,06:38
+2026020608,974,A,Josh Morrissey,Matt Boldy,high-sticking,MIN,2,3,15:24
+2026020609,337,H,Joel Hanley,Arshdeep Bains,holding,MIN,2,1,15:10
+2026020609,451,A,Tom Willander,Yegor Sharangovich,tripping,MIN,2,1,19:49
+2026020609,35,A,Chase Wouters,Brayden Pachal,unsportsmanlike-conduct,MIN,2,2,14:59
+2026020609,722,A,Chase Wouters,Brayden Pachal,fighting,MAJ,5,2,14:59
+2026020609,32,H,Brayden Pachal,Chase Wouters,fighting,MAJ,5,2,14:59
+2026020609,870,H,Martin Pospisil,Kirill Kudryavtsev,cross-checking,MIN,2,3,04:40
+2026020609,930,A,Luke Schenn,Ryan Strome,tripping,MIN,2,3,09:31
+2026020610,83,H,Quinton Byfield,Clayton Keller,hooking,MIN,2,1,01:57
+2026020610,135,A,,,too-many-men-on-the-ice,BEN,2,1,05:44
+2026020610,188,H,Joel Edmundson,Jack McBain,fighting,MAJ,5,1,09:30
+2026020610,191,A,Jack McBain,Joel Edmundson,fighting,MAJ,5,1,09:30
+2026020610,458,A,Kailer Yamamoto,Adrian Kempe,tripping,MIN,2,1,17:15
+2026020610,463,H,Adrian Kempe,,embellishment,MIN,2,1,17:15
+2026020610,601,A,Karel Vejmelka,,delaying-game-puck-over-glass,MIN,2,3,05:27
+2026020610,942,A,MacKenzie Weegar,Kevin Fiala,tripping,MIN,2,3,07:35
+2026020611,13,A,Nic Dowd,Macklin Celebrini,hooking,MIN,2,1,09:18
+2026020611,195,A,Noah Hanifin,Mason Marchment,high-sticking,MIN,2,1,11:24
+2026020611,24,A,Dylan Coghlan,Ivar Stenberg,hooking,MIN,2,1,19:20
+2026020611,37,H,Sam Dickinson,Jack Eichel,cross-checking,MIN,2,2,11:22
