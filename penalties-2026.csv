@@ -4637,3 +4637,54 @@ id,event,side,player,drawer,type,code,min,period,time
 2026020611,195,A,Noah Hanifin,Mason Marchment,high-sticking,MIN,2,1,11:24
 2026020611,24,A,Dylan Coghlan,Ivar Stenberg,hooking,MIN,2,1,19:20
 2026020611,37,H,Sam Dickinson,Jack Eichel,cross-checking,MIN,2,2,11:22
+2026020612,117,A,Christian Dvorak,Oliver Moore,cross-checking,MIN,2,1,04:35
+2026020612,121,H,Artyom Levshunov,Travis Sanheim,roughing,MIN,2,1,04:35
+2026020612,124,A,Travis Sanheim,Artyom Levshunov,roughing,MIN,2,1,04:35
+2026020612,289,H,Roman Kantserov,Rasmus Ristolainen,holding,MIN,2,1,12:32
+2026020612,362,A,Travis Konecny,Cole Smith,unsportsmanlike-conduct,MIN,2,1,14:41
+2026020612,365,H,Cole Smith,Travis Konecny,unsportsmanlike-conduct,MIN,2,1,14:41
+2026020612,480,A,Travis Sanheim,Sam Rinzel,tripping,MIN,2,2,03:07
+2026020612,1053,H,Luke Glendening,Alex Bump,holding,MIN,2,3,19:54
+2026020613,199,A,Jake Walman,Conor Garland,interference,MIN,2,1,07:07
+2026020613,385,A,Ryan Nugent-Hopkins,Denton Mateychuk,high-sticking,MIN,2,1,17:17
+2026020613,648,A,Mathieu Joseph,Dante Fabbro,roughing,MIN,2,2,13:34
+2026020613,651,H,Dante Fabbro,Mathieu Joseph,roughing,MIN,2,2,13:34
+2026020613,832,H,Dante Fabbro,Mathieu Joseph,slashing,MIN,2,3,04:21
+2026020613,949,H,Charlie Coyle,Connor McDavid,tripping,MIN,2,3,13:38
+2026020613,1030,H,Valeri Nichushkin,Connor McDavid,tripping,MIN,2,4,00:39
+2026020614,792,A,Adam Fox,Mason McTavish,roughing,MIN,2,2,18:07
+2026020614,893,H,Connor McMichael,Gabe Perreault,tripping,MIN,2,3,04:58
+2026020614,1118,A,Alexis Lafrenière,,delaying-game-puck-over-glass,MIN,2,3,17:41
+2026020615,84,A,Jamie Benn,,delaying-game-puck-over-glass,MIN,2,1,02:17
+2026020615,270,A,Jamie Benn,Zachary Bolduc,tripping,MIN,2,1,12:09
+2026020615,26,H,Josh Anderson,Lian Bichsel,fighting,MAJ,5,1,17:53
+2026020615,23,A,Lian Bichsel,Josh Anderson,fighting,MAJ,5,1,17:53
+2026020615,592,A,Arttu Hyry,Oliver Kapanen,holding,MIN,2,2,14:20
+2026020615,621,H,Mike Matheson,Arttu Hyry,interference,MIN,2,2,16:54
+2026020615,688,A,Lian Bichsel,Brett Berard,interference,MIN,2,3,02:41
+2026020616,161,A,Jonathan Aspirot,Evan Rodrigues,interference,MIN,2,1,09:02
+2026020616,464,A,Frederic Brunet,Stefan Noesen,high-sticking,MIN,2,1,14:37
+2026020616,37,A,Mark Kastelic,Brenden Dillon,fighting,MAJ,5,1,14:37
+2026020616,278,H,Brenden Dillon,Mark Kastelic,fighting,MAJ,5,1,14:37
+2026020616,446,A,Henri Jokiharju,,delaying-game-puck-over-glass,MIN,2,1,18:45
+2026020616,558,H,Amadeus Lombardi,David Pastrnak,tripping,MIN,2,2,02:58
+2026020616,753,H,Evan Rodrigues,Frederic Brunet,tripping,MIN,2,2,18:49
+2026020616,454,H,Luke Evangelista,,misconduct,MIS,10,2,20:00
+2026020616,916,H,Nico Hischier,Fraser Minten,fighting,MAJ,5,3,10:42
+2026020616,912,A,Fraser Minten,Nico Hischier,fighting,MAJ,5,3,10:42
+2026020616,968,A,Pavel Zacha,Luke Evangelista,high-sticking,MIN,2,3,15:11
+2026020616,484,A,Mason Lohrei,Stefan Noesen,roughing,MIN,2,3,20:00
+2026020616,481,H,Stefan Noesen,Mason Lohrei,roughing,MIN,2,3,20:00
+2026020617,603,H,Logan Stanley,Philip Tomasino,interference,MIN,2,2,04:09
+2026020617,613,A,Tim Stützle,Jean-Gabriel Pageau,tripping,MIN,2,2,04:58
+2026020617,746,A,Philip Tomasino,Matias Maccelli,hooking,MIN,2,2,14:55
+2026020617,760,H,Brayden Schenn,Jake Sanderson,high-sticking,MIN,2,2,15:37
+2026020617,905,H,Casey Cizikas,Nikolas Matinpalo,high-sticking,MIN,2,3,06:37
+2026020617,964,A,Fabian Zetterlund,Matthew Schaefer,hooking,MIN,2,3,10:59
+2026020617,992,A,Tyler Kleven,,delaying-game-puck-over-glass,MIN,2,3,12:46
+2026020618,80,H,Drew Helleson,Jaden Schwartz,tripping,MIN,2,1,01:47
+2026020618,199,A,Brock Nelson,Drew Helleson,slashing,MIN,2,1,10:53
+2026020618,274,H,Alex Killorn,Parker Kelly,slashing,MIN,2,1,12:45
+2026020618,479,H,Mikael Granlund,T.J. Hughes,slashing,MIN,2,2,04:29
+2026020618,659,A,Martin Necas,Stian Solberg,tripping,MIN,2,2,13:23
+2026020618,698,A,Nazem Kadri,Sam Colangelo,holding,MIN,2,2,16:27
