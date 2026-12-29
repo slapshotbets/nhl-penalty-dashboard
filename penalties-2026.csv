@@ -4688,3 +4688,62 @@ id,event,side,player,drawer,type,code,min,period,time
 2026020618,479,H,Mikael Granlund,T.J. Hughes,slashing,MIN,2,2,04:29
 2026020618,659,A,Martin Necas,Stian Solberg,tripping,MIN,2,2,13:23
 2026020618,698,A,Nazem Kadri,Sam Colangelo,holding,MIN,2,2,16:27
+2026020619,107,A,Jeremy Lauzon,Danila Yurov,holding,MIN,2,1,03:53
+2026020619,222,H,Jared Spurgeon,Ivan Barbashev,interference,MIN,2,1,11:41
+2026020619,684,H,Matt Kiersted,Mark Stone,tripping,MIN,2,2,13:15
+2026020619,739,A,Parker Wotherspoon,Marcus Foligno,tripping,MIN,2,2,17:38
+2026020620,330,H,Zach Benson,Lucas Raymond,holding,MIN,2,1,17:47
+2026020620,558,H,Tage Thompson,Lucas Raymond,tripping,MIN,2,2,06:49
+2026020620,663,A,Ben Chiarot,Justin Danforth,tripping,MIN,2,2,10:33
+2026020620,698,A,Anton Johansson,Olen Zellweger,interference,MIN,2,2,13:13
+2026020620,800,A,Marco Kasper,Zach Benson,tripping,MIN,2,3,00:26
+2026020620,845,H,Olen Zellweger,Kirby Dach,interference,MIN,2,3,03:39
+2026020620,996,A,Kirby Dach,Rasmus Dahlin,tripping,MIN,2,3,15:35
+2026020621,192,H,Anton Lundell,Jack Drury,high-sticking,MIN,2,1,09:38
+2026020621,287,A,Nicolas Hague,Brady Tkachuk,fighting,MAJ,5,1,12:42
+2026020621,284,H,Brady Tkachuk,Nicolas Hague,fighting,MAJ,5,1,12:42
+2026020621,439,A,Filip Forsberg,Eetu Luostarinen,high-sticking,MIN,2,1,16:12
+2026020621,667,H,Anton Lundell,Filip Forsberg,hooking,MIN,2,2,10:40
+2026020621,701,H,Brad Marchand,Nicolas Hague,slashing,MIN,2,2,12:46
+2026020621,717,A,,,too-many-men-on-the-ice,BEN,2,2,14:03
+2026020621,744,A,Jayden Struble,,delaying-game-puck-over-glass,MIN,2,2,16:01
+2026020621,930,A,Nino Niederreiter,Brad Marchand,hooking,MIN,2,3,09:05
+2026020622,229,H,Aliaksei Protas,Vasily Podkolzin,boarding,MIN,2,1,07:23
+2026020622,355,H,Tom Wilson,Connor McDavid,roughing,MIN,2,1,12:20
+2026020622,359,A,Connor McDavid,Tom Wilson,holding,MIN,2,1,12:20
+2026020622,387,A,,,unsportsmanlike-conduct-bench,BEN,2,1,14:17
+2026020622,597,A,Ryan Shea,Ivan Miroshnichenko,holding,MIN,2,2,04:53
+2026020622,666,A,Mattias Ekholm,Ryan Leonard,unsportsmanlike-conduct,MIN,2,2,05:54
+2026020622,669,H,Ryan Leonard,Mattias Ekholm,unsportsmanlike-conduct,MIN,2,2,05:54
+2026020622,714,H,Pierre-Luc Dubois,Connor McDavid,interference,MIN,2,2,09:28
+2026020622,861,A,Alex Formenton,Tom Wilson,slashing,MIN,2,2,19:35
+2026020622,509,A,Mathieu Joseph,Vincent Desharnais,slashing,MIN,2,3,20:00
+2026020623,14,A,Charle-Edouard D'Astous,Seth Jarvis,holding,MIN,2,1,11:43
+2026020623,643,A,Gage Goncalves,Alexander Nikishin,roughing,MIN,2,2,09:27
+2026020623,43,H,Alexander Nikishin,Erik Cernak,fighting,MAJ,5,2,09:27
+2026020623,40,A,Erik Cernak,Alexander Nikishin,fighting,MAJ,5,2,09:27
+2026020623,714,H,K'Andre Miller,Nikita Kucherov,interference,MIN,2,2,15:13
+2026020623,743,A,J.J. Moser,Nikolaj Ehlers,hooking,MIN,2,2,17:37
+2026020623,940,H,Alexander Nikishin,Jeffrey Viel,roughing,MIN,2,3,11:16
+2026020623,980,A,J.J. Moser,Seth Jarvis,cross-checking,MIN,2,3,14:52
+2026020624,140,H,Adam Lowry,Will Smith,tripping,MIN,2,1,06:56
+2026020624,399,A,Alexander Wennberg,Viggo Björck,holding,MIN,2,1,18:03
+2026020624,446,A,Kiefer Sherwood,Josh Morrissey,hooking,MIN,2,2,01:31
+2026020624,584,A,Darnell Nurse,Mark Scheifele,cross-checking,MIN,2,2,08:27
+2026020624,677,H,Viggo Björck,Ivar Stenberg,hooking,MIN,2,2,11:55
+2026020624,25,H,Domenic DiVincentiis,Ty Dellandrea,tripping,MIN,2,2,14:20
+2026020624,943,A,,,too-many-men-on-the-ice,BEN,2,3,10:07
+2026020624,985,A,Mason Marchment,,delaying-game-puck-over-glass,MIN,2,3,14:00
+2026020624,1022,A,Sam Dickinson,Kyle Connor,tripping,MIN,2,3,16:35
+2026020624,47,H,Tyrel Bauer,Cam Lund,boarding,MAJ,5,3,19:12
+2026020624,605,H,Tyrel Bauer,,misconduct,MIS,10,3,19:12
+2026020624,608,A,Ty Dellandrea,,misconduct,MIS,10,3,19:12
+2026020625,397,A,Erik Haula,Jacob Quillan,roughing,MIN,2,1,18:13
+2026020625,26,H,Jacob Quillan,Erik Haula,fighting,MAJ,5,1,18:13
+2026020625,23,A,Erik Haula,Jacob Quillan,fighting,MAJ,5,1,18:13
+2026020625,560,H,Tom Willander,Joel Armia,hooking,MIN,2,2,07:34
+2026020625,47,H,Drew O'Connor,Erik Gustafsson,unsportsmanlike-conduct,MIN,2,2,19:25
+2026020625,44,A,Erik Gustafsson,Drew O'Connor,fighting,MAJ,5,2,19:25
+2026020625,41,H,Drew O'Connor,Erik Gustafsson,fighting,MAJ,5,2,19:25
+2026020625,789,A,Mats Zuccarello,Filip Hronek,tripping,MIN,2,3,01:11
+2026020625,942,A,Drew Doughty,,delaying-game-puck-over-glass,MIN,2,3,11:51
