@@ -4747,3 +4747,75 @@ id,event,side,player,drawer,type,code,min,period,time
 2026020625,41,H,Drew O'Connor,Erik Gustafsson,fighting,MAJ,5,2,19:25
 2026020625,789,A,Mats Zuccarello,Filip Hronek,tripping,MIN,2,3,01:11
 2026020625,942,A,Drew Doughty,,delaying-game-puck-over-glass,MIN,2,3,11:51
+2026020626,543,H,Jakub Dobes,,delaying-game-puck-over-glass,MIN,2,2,05:25
+2026020626,788,H,Alexandre Carrier,Jack Williams,high-sticking,MIN,2,3,06:22
+2026020626,934,A,Sean Monahan,Lane Hutson,interference,MIN,2,3,17:02
+2026020627,6,A,,,too-many-men-on-the-ice,BEN,2,1,00:57
+2026020627,335,H,Shane Pinto,Joel Kiviranta,kneeing,MIN,2,1,11:49
+2026020627,24,H,,,too-many-men-on-the-ice,BEN,2,2,07:42
+2026020627,786,H,Michael Amadio,Tyler Myers,tripping,MIN,2,2,17:24
+2026020627,1056,A,Kyle Capobianco,Tim Stützle,interference,MIN,2,3,17:08
+2026020628,344,H,John Carlson,Vitali Pinchuk,hooking,MIN,2,1,17:00
+2026020628,374,H,John Carlson,Adam Edstrom,high-sticking,MIN,2,1,19:21
+2026020628,697,H,John Carlson,Jonathan Marchessault,tripping,MIN,2,2,15:41
+2026020628,768,A,Jonathan Marchessault,Ilya Mikheyev,holding,MIN,2,2,18:07
+2026020629,132,A,Michael Brandsegg-Nygård,J.T. Miller,tripping,MIN,2,1,05:28
+2026020629,405,A,Andrew Copp,Sean Durzi,high-sticking,MIN,2,1,14:13
+2026020629,41,A,Ben Chiarot,Alexis Lafrenière,hooking,MIN,2,2,05:06
+2026020629,628,H,Will Cuylle,Lucas Raymond,high-sticking,MIN,2,2,11:49
+2026020629,351,H,Will Cuylle,Simon Edvinsson,tripping,MIN,2,2,15:42
+2026020629,915,A,Kirby Dach,Max Sasson,holding,MIN,2,3,06:05
+2026020629,947,H,Noah Laba,Ben Chiarot,roughing,MIN,2,3,08:51
+2026020629,952,A,Ben Chiarot,Noah Laba,roughing,MIN,2,3,08:51
+2026020630,452,A,William Carrier,Elmer Soderblom,holding,MIN,2,1,19:15
+2026020630,552,A,Sebastian Aho,Declan Carlile,high-sticking,MIN,2,2,06:27
+2026020630,838,H,Rutger McGroarty,Andrei Svechnikov,high-sticking,MIN,2,3,03:58
+2026020631,476,H,Cole Smith,William Karlsson,interference,MIN,2,2,00:56
+2026020631,629,A,Shea Theodore,Cole Smith,cross-checking,MIN,2,2,09:30
+2026020631,653,H,Artyom Levshunov,Mark Stone,tripping,MIN,2,2,11:27
+2026020631,912,H,Artyom Levshunov,Trevor Connelly,roughing,MIN,2,3,09:07
+2026020631,915,A,Trevor Connelly,Artyom Levshunov,roughing,MIN,2,3,09:07
+2026020631,988,A,Ivan Barbashev,Oliver Moore,tripping,MIN,2,3,14:30
+2026020632,261,H,Joel Hanley,Macklin Celebrini,tripping,MIN,2,1,11:27
+2026020632,563,A,Adam Gaudette,Matt Coronato,slashing,MIN,2,2,01:08
+2026020632,586,H,Joel Farabee,Michael Kesselring,cross-checking,MIN,2,2,02:42
+2026020632,756,A,,,unsportsmanlike-conduct-bench,BEN,2,2,14:57
+2026020632,749,A,Ty Dellandrea,Jonathan Castagna,match-penalty,MAT,5,2,14:57
+2026020632,768,H,Morgan Frost,Darnell Nurse,tripping,MIN,2,2,15:34
+2026020632,948,H,Matt Coronato,Sam Dickinson,holding,MIN,2,3,08:53
+2026020632,1071,H,Adam Klapka,Ivar Stenberg,charging,MIN,2,3,17:50
+2026020632,351,H,Adam Klapka,Macklin Celebrini,roughing,MIN,2,3,17:50
+2026020632,1074,A,Macklin Celebrini,Adam Klapka,cross-checking,MIN,2,3,17:50
+2026020632,358,A,Kiefer Sherwood,,misconduct,MIS,10,3,17:50
+2026020633,154,A,Pavel Buchnevich,Nazem Kadri,tripping,MIN,2,1,06:33
+2026020633,187,A,,,too-many-men-on-the-ice,BEN,2,1,08:52
+2026020633,270,H,Nicolas Roy,Mason McTavish,tripping,MIN,2,1,11:08
+2026020633,286,A,Jake Neighbours,Cale Makar,tripping,MIN,2,1,12:41
+2026020633,393,A,Jake Neighbours,Artturi Lehkonen,high-sticking-double-minor,MIN,4,1,19:10
+2026020633,707,H,Brent Burns,Alexey Toropchenko,hooking,MIN,2,2,13:56
+2026020633,842,H,Nazem Kadri,Logan Mailloux,tripping,MIN,2,3,03:54
+2026020634,245,A,Brenden Dillon,Lawson Crouse,tripping,MIN,2,1,13:05
+2026020634,27,H,Jack McBain,Anton Silaev,boarding,MIN,2,1,15:27
+2026020634,24,H,Jack McBain,Johnathan Kovacevic,fighting,MAJ,5,1,15:27
+2026020634,21,A,Johnathan Kovacevic,Jack McBain,fighting,MAJ,5,1,15:27
+2026020634,409,H,Andrew Peeke,Timo Meier,roughing,MIN,2,1,17:31
+2026020634,653,A,Dougie Hamilton,Kailer Yamamoto,tripping,MIN,2,2,07:26
+2026020634,672,A,,,too-many-men-on-the-ice,BEN,2,2,08:54
+2026020634,833,A,Brenden Dillon,Barrett Hayton,high-sticking,MIN,2,3,00:41
+2026020634,464,H,Mikhail Sergachev,Arseny Gritsyuk,roughing,MIN,2,3,19:04
+2026020634,467,A,Arseny Gritsyuk,Mikhail Sergachev,roughing,MIN,2,3,19:04
+2026020635,277,A,Trevor Zegras,Jared McCann,hooking,MIN,2,1,12:22
+2026020635,459,H,Bobby McMann,Tyson Foerster,tripping,MIN,2,1,19:35
+2026020635,653,H,Vince Dunn,Michael Bunting,roughing,MIN,2,2,10:00
+2026020635,656,A,Michael Bunting,Vince Dunn,roughing,MIN,2,2,10:00
+2026020635,741,A,Simon Benoit,Matthew Wood,tripping,MIN,2,2,16:45
+2026020635,759,A,Simon Benoit,Mackie Samoskevich,tripping,MIN,2,2,17:58
+2026020635,835,H,Jacob Melanson,Simon Benoit,roughing,MIN,2,3,03:08
+2026020635,865,H,Chandler Stephenson,Denver Barkey,cross-checking,MIN,2,3,05:02
+2026020635,1049,A,Travis Sanheim,Bobby McMann,hooking,MIN,2,3,17:45
+2026020636,271,H,Ian Moore,Kirill Marchenko,interference,MIN,2,1,11:21
+2026020636,478,A,Chris Tanev,Judd Caulfield,interference,MIN,2,2,02:13
+2026020636,725,H,Stian Solberg,Easton Cowan,holding,MIN,2,2,14:52
+2026020636,1046,A,Morgan Rielly,A.J. Greer,roughing,MIN,2,3,18:47
+2026020636,414,H,A.J. Greer,Morgan Rielly,tripping,MIN,2,3,18:47
+2026020636,1051,H,A.J. Greer,Morgan Rielly,roughing,MIN,2,3,18:47
