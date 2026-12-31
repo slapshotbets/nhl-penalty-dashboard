@@ -4819,3 +4819,38 @@ id,event,side,player,drawer,type,code,min,period,time
 2026020636,1046,A,Morgan Rielly,A.J. Greer,roughing,MIN,2,3,18:47
 2026020636,414,H,A.J. Greer,Morgan Rielly,tripping,MIN,2,3,18:47
 2026020636,1051,H,A.J. Greer,Morgan Rielly,roughing,MIN,2,3,18:47
+2026020637,458,H,Scott Mayfield,Jakob Chychrun,tripping,MIN,2,1,19:41
+2026020637,623,H,Casey Cizikas,Ryan Leonard,slashing,MIN,2,2,08:56
+2026020637,1046,H,Logan Stanley,Ryan Leonard,tripping,MIN,2,3,10:51
+2026020637,1073,A,Jordan Kyrou,Scott Mayfield,holding,MIN,2,3,13:28
+2026020638,9,A,Braden Schneider,Uvis Balinskis,ps-hooking-on-breakaway,PS,0,1,00:23
+2026020638,307,H,Matthew Tkachuk,Braden Schneider,holding,MIN,2,1,07:13
+2026020638,21,H,Matthew Tkachuk,,misconduct,MIS,10,1,12:56
+2026020638,684,A,Rasmus Dahlin,Brad Marchand,holding,MIN,2,2,01:57
+2026020638,819,H,Seth Jones,Konsta Helenius,interference,MIN,2,2,12:21
+2026020638,895,A,Beck Malenstyn,Uvis Balinskis,slashing,MIN,2,2,17:38
+2026020638,1026,A,Sam Carrick,Uvis Balinskis,illegal-check-to-head,MIN,2,3,06:12
+2026020639,91,H,Henri Jokiharju,Justin Brazeau,high-sticking,MIN,2,1,03:05
+2026020639,123,A,Jason Dickinson,Morgan Geekie,holding,MIN,2,1,05:27
+2026020639,220,H,Casey Mittelstadt,,closing-hand-on-puck,MIN,2,1,08:34
+2026020639,724,H,Connor Clifton,Mathieu Joseph,roughing,MIN,2,2,05:15
+2026020639,727,A,Mathieu Joseph,Connor Clifton,roughing,MIN,2,2,05:15
+2026020639,803,H,Tanner Jeannot,Justin Brazeau,interference,MIN,2,2,11:02
+2026020639,828,A,Connor Murphy,Marat Khusnutdinov,interference,MIN,2,2,13:34
+2026020639,45,H,Jonathan Aspirot,Colton Dach,roughing,MIN,2,2,19:13
+2026020639,609,H,Jonathan Aspirot,Colton Dach,fighting,MAJ,5,2,19:13
+2026020639,48,A,Colton Dach,Jonathan Aspirot,fighting,MAJ,5,2,19:13
+2026020639,619,A,Joshua Brown,,delaying-game-puck-over-glass,MIN,2,3,05:42
+2026020640,239,A,Mackie Samoskevich,Liam Ohgren,tripping,MIN,2,1,09:39
+2026020640,274,H,Paul Cotter,Vince Dunn,cross-checking,MIN,2,1,12:31
+2026020640,732,A,Josh Mahura,Ty Mueller,tripping,MIN,2,2,13:17
+2026020640,879,H,Ty Mueller,Brandon Montour,hooking,MIN,2,3,03:44
+2026020640,964,H,Drew O'Connor,Josh Mahura,interference,MIN,2,3,09:33
+2026020641,453,A,Dakota Joshua,Corey Perry,roughing,MIN,2,1,19:23
+2026020641,456,H,Corey Perry,Teddy Blueger,holding,MIN,2,1,19:23
+2026020641,617,A,Dakota Joshua,Brandt Clarke,hooking,MIN,2,2,07:54
+2026020641,670,H,Drew Doughty,Jack Roslovic,interference,MIN,2,2,12:25
+2026020641,704,H,Mats Zuccarello,William Nylander,tripping,MIN,2,2,15:26
+2026020641,712,A,Gavin McKenna,Joel Edmundson,interference,MIN,2,2,15:40
+2026020641,872,A,Jack Roslovic,,delaying-game-puck-over-glass,MIN,2,3,06:42
+2026020641,1032,A,,,too-many-men-on-the-ice,BEN,2,3,18:22
